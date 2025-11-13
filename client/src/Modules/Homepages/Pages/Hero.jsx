@@ -1,51 +1,59 @@
-// src/Modules/Homepages/Layout/Hero.jsx
 import React from "react";
 import { Link } from "react-router-dom";
-import HeroImage from "../../../assets/PutsfHero.jpg"; // ✅ Local image import
+import HeroImage from "../../../assets/banner/BannerN2.png";
 
 const Hero = () => {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-red-50 py-20 md:py-28 ">
-      {/* 🔥 Subtle Overlay Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0033A0]/10 via-[#D62828]/10 to-black/10 mix-blend-multiply"></div>
+    <section className="relative w-full bg-white py-20 md:py-28">
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-16 flex flex-col-reverse md:flex-row items-center gap-12">
-        {/* 🩸 Left Section - Text */}
-        <div className="md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left">
-          <h1 className="text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-[#0033A0] via-[#D62828] to-black bg-clip-text text-transparent drop-shadow-md mb-4 leading-tight">
-            மக்கள் முன்னேற்றப் பாசறை
-          </h1>
+      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 flex flex-col md:flex-row items-center gap-12">
 
-          <p className="text-lg md:text-xl text-gray-800 leading-relaxed mb-6">
-            மக்கள் ஒன்றிணைவதே முன்னேற்றத்தின் பாதை.  
-            PUTSF தளம் சமூக மாற்றத்திற்கும் இளைய தலைமுறையின் அரசியல் விழிப்புணர்விற்கும்  
-            ஒரு சக்திவாய்ந்த குரல் ஆகும்.
-          </p>
+        {/* LEFT — IMAGE BLOCK */}
+        <div className="md:w-1/2 relative">
+          {/* BACKGROUND BLOCK */}
+          <div className="absolute -left-6 -bottom-6 w-full h-full bg-[#003366] rounded-xl md:rounded-2xl"></div>
 
-          <p className="text-md md:text-lg font-semibold text-gray-700 mb-8 italic">
-            “நம் ஊர் வளர — நம் மக்கள் உயர” 🇮🇳
-          </p>
-
-          {/* ⚡ CTA Button */}
-          <div className="flex justify-center md:justify-start">
-            <Link
-              to="/license"
-              className="bg-gradient-to-r from-[#0033A0] via-[#D62828] to-[#000000] text-white font-bold px-10 py-3 rounded-full shadow-[0_4px_15px_rgba(0,0,0,0.3)] hover:opacity-90 hover:scale-105 transition-transform"
-            >
-              இயக்கத்தில் சேரவும்
-            </Link>
-          </div>
+          {/* IMAGE */}
+          <img
+            src={HeroImage}
+            alt="Leader"
+            className="relative z-10 w-full rounded-xl md:rounded-2xl shadow-2xl border-[6px] border-white"
+          />
         </div>
 
-        {/* 🇮🇳 Right Section - Image */}
-        <div className="md:w-1/2 flex justify-center md:justify-end">
-          <div className="w-full max-w-md md:max-w-lg overflow-hidden rounded-3xl shadow-2xl border-[6px] border-[#D62828]">
-            <img
-              src={HeroImage}
-              alt="PUTSF Movement"
-              className="w-full h-auto object-cover transform hover:scale-105 transition duration-700 ease-out"
-            />
-          </div>
+        {/* RIGHT — TEXT CONTENT */}
+        <div className="md:w-1/2">
+          {/* Small Title */}
+          <p className="text-sm font-semibold tracking-wide text-[#D62828] mb-3">
+            ABOUT US
+          </p>
+
+          {/* Main Heading */}
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#0A2342] leading-snug mb-3">
+            Get involved{" "}
+            <span className="text-[#D6A419]">Contribution</span>
+            <br />
+            Make yourself Proud!
+          </h2>
+
+          {/* Underline */}
+          <div className="w-12 h-[3px] bg-[#0A2342] mb-6"></div>
+
+          {/* Description */}
+          <p className="text-gray-700 leading-relaxed mb-8 text-base md:text-lg">
+            Your contribution helps us reach more communities, host impactful
+            events, and fight for policies that matter to the people.
+            Every rupee counts in building a stronger, more united tomorrow.
+            Support transparency, development, and people-first leadership.
+          </p>
+
+          {/* CTA Button */}
+          <Link
+            to="/license"
+            className="bg-[#D62828] text-white px-8 py-3 rounded-md font-semibold text-lg shadow-md hover:bg-[#b61f20] transition"
+          >
+            Join Now
+          </Link>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import {
   HiMenu,
   HiX,
@@ -7,29 +7,19 @@ import {
   HiNewspaper,
   HiViewGrid,
   HiClipboardList,
-  HiLogout,
-  HiOutlineExclamationCircle, // ✅ New icon for Complaints
+  HiOutlineExclamationCircle, // ✅ Complaints icon
 } from "react-icons/hi";
 
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const navigate = useNavigate();
 
   const links = [
     { to: "/admin/banner", label: "Banner", icon: <HiViewGrid /> },
     { to: "/admin/gallery", label: "Gallery", icon: <HiPhotograph /> },
     { to: "/admin/blogs", label: "Blogs", icon: <HiNewspaper /> },
     { to: "/admin/license", label: "Memberships", icon: <HiClipboardList /> },
-    { to: "/admin/complaints", label: "Complaints", icon: <HiOutlineExclamationCircle /> }, // ✅ Added Complaints
+    { to: "/admin/complaints", label: "Complaints", icon: <HiOutlineExclamationCircle /> },
   ];
-
-  const handleLogout = () => {
-    if (window.confirm("Are you sure you want to logout?")) {
-      localStorage.removeItem("admin_access_token");
-      localStorage.removeItem("admin_refresh_token");
-      navigate("/admin/login", { replace: true });
-    }
-  };
 
   return (
     <>
@@ -82,17 +72,6 @@ const Sidebar = () => {
             ))}
           </ul>
         </nav>
-
-        {/* 🔻 Logout Button */}
-        <div className="p-4 border-t border-gray-800">
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md text-sm font-semibold shadow-md transition-all duration-200 active:scale-95 cursor-pointer"
-          >
-            <HiLogout className="text-lg" />
-            Logout
-          </button>
-        </div>
 
         {/* Footer */}
         <div className="p-3 text-center text-xs text-gray-500 border-t border-gray-800 bg-gray-900">

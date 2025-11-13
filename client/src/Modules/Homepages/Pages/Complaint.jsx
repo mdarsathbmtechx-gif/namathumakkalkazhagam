@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { toast } from "react-toastify";
+import { toast, ToastContainer, Slide } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Complaint = () => {
   const [formData, setFormData] = useState({
@@ -12,7 +13,7 @@ const Complaint = () => {
   });
   const [loading, setLoading] = useState(false);
 
-  const API_URL = `${import.meta.env.VITE_API_BASE_URL}/complaints/`; // ✅ Your Django API endpoint
+  const API_URL = `${import.meta.env.VITE_API_BASE_URL}/complaints/`;
 
   const handleChange = (e) => {
     setFormData({
@@ -24,13 +25,20 @@ const Complaint = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.phone || !formData.message) {
-      toast.warn("Please fill in all required fields.");
+      toast.warn("⚠️ Please fill in all required fields.", {
+        className: "toast-warning",
+      });
       return;
     }
+
     setLoading(true);
     try {
       await axios.post(API_URL, formData);
-      toast.success("Complaint submitted successfully!");
+      toast.success("Complaint submitted successfully!", {
+        className: "toast-success",
+      });
+
+      // Clear form fields after successful submission
       setFormData({
         name: "",
         phone: "",
@@ -40,7 +48,9 @@ const Complaint = () => {
       });
     } catch (error) {
       console.error(error);
-      toast.error("Failed to submit complaint. Try again later.");
+      toast.error("❌ Failed to submit complaint. Please try again later.", {
+        className: "toast-error",
+      });
     } finally {
       setLoading(false);
     }
@@ -48,6 +58,37 @@ const Complaint = () => {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#0033A0]/10 via-white to-[#D62828]/10 py-16 px-4 md:px-12">
+      {/* ✅ Toast Container */}
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        transition={Slide}
+      />
+
+      {/* ✅ Toast Styles */}
+      <style>{`
+        .Toastify__toast {
+          font-weight: 600;
+          border-radius: 10px;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        }
+        .toast-success {
+          background: linear-gradient(to right, #0033A0, #000000);
+          color: #fff;
+        }
+        .toast-error {
+          background: linear-gradient(to right, #D62828, #000000);
+          color: #fff;
+        }
+        .toast-warning {
+          background: linear-gradient(to right, #ffb300, #ff5722);
+          color: #fff;
+        }
+      `}</style>
+
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12 border-t-8 border-[#D62828]">
         <h2 className="text-4xl font-extrabold text-center mb-6 bg-gradient-to-r from-[#0033A0] via-[#D62828] to-black bg-clip-text text-transparent">
           Submit a Complaint
@@ -59,7 +100,9 @@ const Complaint = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Name */}
           <div>
-            <label className="block text-sm font-semibold mb-2">Full Name *</label>
+            <label className="block text-sm font-semibold mb-2">
+              Full Name *
+            </label>
             <input
               type="text"
               name="name"
@@ -73,7 +116,9 @@ const Complaint = () => {
 
           {/* Phone */}
           <div>
-            <label className="block text-sm font-semibold mb-2">Phone Number *</label>
+            <label className="block text-sm font-semibold mb-2">
+              Phone Number *
+            </label>
             <input
               type="tel"
               name="phone"
@@ -87,7 +132,9 @@ const Complaint = () => {
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-semibold mb-2">Email (optional)</label>
+            <label className="block text-sm font-semibold mb-2">
+              Email (optional)
+            </label>
             <input
               type="email"
               name="email"
@@ -113,7 +160,9 @@ const Complaint = () => {
 
           {/* Message */}
           <div>
-            <label className="block text-sm font-semibold mb-2">Complaint Message *</label>
+            <label className="block text-sm font-semibold mb-2">
+              Complaint Message *
+            </label>
             <textarea
               name="message"
               value={formData.message}

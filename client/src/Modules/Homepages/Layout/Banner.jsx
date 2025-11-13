@@ -26,76 +26,73 @@ const Banner = () => {
     fetchBanner();
   }, []);
 
-  if (loading) {
-    return (
-      <section className="w-full bg-white text-center py-12 mt-[70px]">
-        <p className="text-gray-500">Loading banner...</p>
-      </section>
-    );
-  }
-
-  if (error || !banner) {
-    return (
-      <section className="w-full bg-white text-center py-12 mt-[70px]">
-        <p className="text-gray-500">No banner available.</p>
-      </section>
-    );
-  }
+  if (loading) return <Section msg="Loading banner..." />;
+  if (error || !banner) return <Section msg="No banner available." />;
 
   const imageSrc = banner.image_url
     ? banner.image_url
     : `${MEDIA_URL}${banner.image}`;
 
   return (
-    <section className="relative w-full overflow-hidden bg-white ">
-      {/* 🌄 Banner Image */}
-      <div className=" relative container mx-auto max-w-7xl px-4 z-10">
-        <div className="relative overflow-hidden rounded-3xl shadow-2xl border-[6px] border-white mt-6">
+    <section className="w-full bg-white pt-[70px]">
+      <div className="container mx-auto max-w-7xl px-4">
+
+        <div className="relative rounded-3xl overflow-hidden border-[5px] border-white shadow-lg">
+
+          {/* Banner Image */}
           <img
             src={imageSrc}
             alt={banner.title}
-            className="w-full h-[320px] md:h-[480px] lg:h-[580px] object-cover transition-transform duration-700 ease-in-out transform hover:scale-105"
+            className="w-full h-[320px] md:h-[480px] lg:h-[580px] object-cover"
           />
 
-          {/* Gradient overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          {/* Party-colored overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
 
-          {/* 🩸 Banner Text */}
-          <div className="absolute bottom-10 left-8 md:left-14 lg:left-20 text-white max-w-[90%] md:max-w-[60%] lg:max-w-[50%] drop-shadow-2xl">
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-3 animate-fadeInUp delay-100">
+          {/* Text Block */}
+          <div className="absolute bottom-10 left-8 md:left-14 text-white drop-shadow-xl fade-up">
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-wide mb-2">
               {banner.title}
             </h2>
+
             {banner.subtitle && (
-              <p className="text-lg md:text-2xl opacity-90 animate-fadeInUp delay-200">
+              <p className="text-lg md:text-2xl opacity-90 mb-3">
                 {banner.subtitle}
               </p>
             )}
-            <div className="h-1 w-24 bg-[#FFD700] my-4 rounded-full animate-fadeInUp delay-300"></div>
-            <p className="text-base md:text-lg font-semibold text-[#FFD700] animate-fadeInUp delay-400 italic">
-              “நம் ஊர் வளர — நம் மக்கள் உயர” 🇮🇳
+
+            {/* Party color underline */}
+            <div className="w-28 h-[4px] rounded-full bg-gradient-to-r from-[#D62828] via-[#0033A0] to-[#F2E205] mb-4"></div>
+
+            {/* Slogan */}
+            <p className="text-base md:text-lg font-semibold text-[#F2E205] italic">
+              “நம் ஊர் வளர — நம் மக்கள் உயர”
             </p>
           </div>
         </div>
       </div>
 
-      {/* ✨ Animations */}
+      {/* Animation */}
       <style>
         {`
-          @keyframes fadeInUp {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
+          @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
           }
-          .animate-fadeInUp {
-            animation: fadeInUp 0.8s forwards;
+          .fade-up {
+            animation: fadeUp 0.9s ease-out forwards;
           }
-          .delay-100 { animation-delay: 0.1s; }
-          .delay-200 { animation-delay: 0.2s; }
-          .delay-300 { animation-delay: 0.3s; }
-          .delay-400 { animation-delay: 0.4s; }
         `}
       </style>
     </section>
   );
 };
+
+/* Reusable empty section */
+const Section = ({ msg }) => (
+  <section className="w-full bg-white text-center py-16 mt-[70px]">
+    <p className="text-gray-600">{msg}</p>
+  </section>
+);
 
 export default Banner;

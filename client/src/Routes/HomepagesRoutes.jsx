@@ -13,11 +13,11 @@ const HomepagesRoutes = () => {
   return (
     <>
       <Banner />
-      <Bar />
+      {/* <Bar /> */}
       <Hero />
       <Home />
-      <SocialMediaLinks />
-      <BlogHome />
+      {/* <SocialMediaLinks /> */}
+      {/* <BlogHome /> */}
       <LicenseDownload />
     </>
   );

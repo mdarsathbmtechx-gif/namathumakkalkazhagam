@@ -2,133 +2,244 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 
+// 🎯 SAME HERO IMAGE
+import HeroImage from "../../../assets/banner/BannerN2.png";
+
 const Home = () => {
-  const [images, setImages] = useState([]);
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [blogs, setBlogs] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const API_URL = `${import.meta.env.VITE_API_BASE_URL}/gallery/images/`;
+  const BLOG_API = `${import.meta.env.VITE_API_BASE_URL}/blog/posts/`;
 
   useEffect(() => {
-    const fetchImages = async () => {
+    const fetchBlogs = async () => {
       try {
-        const res = await axios.get(API_URL);
-        setImages(res.data.slice(0, 4)); // Show 4 images preview
+        const res = await axios.get(BLOG_API);
+        setBlogs(res.data.slice(0, 4)); // Show only 4
       } catch (err) {
         console.error(err);
-        setError("Failed to load gallery preview.");
+        setError("Failed to load blog preview.");
       } finally {
         setLoading(false);
       }
     };
-    fetchImages();
+    fetchBlogs();
   }, []);
 
   return (
-    <main className="font-sans bg-gradient-to-br from-[#0033A0]/10 via-white to-[#D62828]/10 text-gray-900 relative overflow-hidden">
+    <main className="font-sans bg-gradient-to-br from-[#0033A0]/10 via-white to-[#D62828]/10 text-gray-900">
       <div className="container mx-auto px-4 md:px-16 lg:px-24 xl:px-32 py-16">
-        {/* 🖼️ Section Header */}
-        <section className="space-y-8 text-center">
-          <h2 className="text-4xl p-2 md:text-5xl font-extrabold bg-gradient-to-r from-[#0033A0] via-[#D62828] to-[#000000] bg-clip-text text-transparent">
-            Gallery Highlights
+
+        {/* ------------------------------------------------ */}
+        {/* ⭐ BLOG PREVIEW (instead of gallery) */}
+        {/* ------------------------------------------------ */}
+
+        <section className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-[#002855]">
+            Support Humanity & Country
           </h2>
-          <p className="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
-            A glimpse into our movement — moments of unity, progress, and change.{" "}
-            <span className="font-semibold text-[#D62828]">
-              People’s Progressive Spirit 🇮🇳
-            </span>
+          <h3 className="text-3xl md:text-4xl font-extrabold text-[#D89F00] mt-1">
+            Campaign Highlights
+          </h3>
+
+          <p className="text-gray-700 mt-4 text-lg max-w-3xl mx-auto">
+            Stay connected with our movement through the latest announcements,
+            achievements & public welfare activities.
           </p>
         </section>
 
-        {/* 🌀 Loading / Error State */}
+        {/* Loading */}
         {loading && (
-          <p className="text-center text-gray-500 mt-8">Loading gallery...</p>
-        )}
-        {error && (
-          <p className="text-center text-[#D62828] font-medium mt-8">{error}</p>
+          <p className="text-center text-gray-500">Loading blogs...</p>
         )}
 
-        {/* 🖼️ Gallery Grid */}
+        {/* Error */}
+        {error && (
+          <p className="text-center text-[#D62828] font-semibold">
+            {error}
+          </p>
+        )}
+
+        {/* BLOG LIST */}
         {!loading && !error && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
-            {images.map((img) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {blogs.map((post) => (
               <div
-                key={img._id}
-                className="relative overflow-hidden rounded-2xl shadow-2xl cursor-pointer group border-4 border-transparent hover:border-[#FFD700] transition-all duration-500"
-                onClick={() => setSelectedImage(img.image_url)}
+                key={post._id}
+                className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden flex flex-col md:flex-row"
               >
-                <img
-                  src={img.image_url}
-                  alt={img.title}
-                  className="w-full h-52 md:h-64 object-cover transform transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-3">
-                  <h3 className="text-white text-center text-lg font-semibold drop-shadow-md">
-                    {img.title}
+                {/* LEFT IMAGE */}
+                <div className="w-full md:w-1/3">
+                  <img
+                    src={post.image_url}
+                    alt={post.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* RIGHT CONTENT */}
+                <div className="p-6 md:w-2/3">
+                  <h3 className="text-xl font-bold text-[#002855]">
+                    {post.title}
                   </h3>
+
+                  {/* Date */}
+                  <p className="text-sm text-gray-600 mt-2 flex items-center gap-2">
+                    📅{" "}
+                    {new Date(post.created_at).toLocaleDateString("en-GB", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </p>
+
+                  {/* Subtitle */}
+                  <p className="mt-3 text-gray-700 leading-relaxed">
+                    {post.subtitle?.substring(0, 150) || ""}
+                  </p>
+
+                  <Link
+                    to={`/blog/${post._id}`}
+                    className="inline-block mt-4 text-[#D62828] font-semibold hover:underline"
+                  >
+                    Read More →
+                  </Link>
                 </div>
               </div>
             ))}
           </div>
         )}
 
-        {/* 🔗 View More Button */}
+        {/* VIEW ALL BUTTON */}
         <div className="text-center mt-10">
           <Link
-            to="/gallery"
-            className="inline-block px-8 py-3 bg-gradient-to-r from-[#0033A0] via-[#D62828] to-[#000000] text-white font-semibold rounded-full shadow-lg hover:opacity-90 hover:scale-105 transition-transform"
+            to="/blog"
+            className="inline-block px-10 py-3 bg-gradient-to-r from-[#0033A0] via-[#D62828] to-[#000000] text-white font-semibold rounded-full shadow-xl hover:opacity-90 hover:scale-105 transition"
           >
-            View Full Gallery
+            View All Blogs
           </Link>
         </div>
 
-        {/* 🌌 Lightbox Modal */}
-        {selectedImage && (
-          <div
-            className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 animate-fadeIn backdrop-blur-sm"
-            onClick={() => setSelectedImage(null)}
-          >
-            <div className="relative max-w-4xl max-h-[90vh]">
-              <img
-                src={selectedImage}
-                alt="Selected"
-                className="rounded-2xl shadow-2xl max-w-full max-h-full animate-scaleIn"
-              />
-              <button
-                onClick={() => setSelectedImage(null)}
-                className="absolute top-3 right-3 bg-white/80 text-black px-3 py-1 rounded-full font-bold text-lg hover:bg-white"
+        {/* ------------------------------------------------ */}
+        {/* ⭐ GET TO KNOW US (YouTube Section) */}
+        {/* ------------------------------------------------ */}
+
+        <section className="w-full py-20 mt-24 bg-[#0033A0] relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
+            <div className="relative">
+              <div className="absolute -top-5 -left-5 w-full h-full border-t-[12px] border-[#FFD700]"></div>
+              <div className="absolute -bottom-5 -right-5 w-full h-full border-b-[12px] border-[#D62828]"></div>
+
+              <div className="relative overflow-hidden border-[8px] border-white shadow-3xl rounded-md">
+                <img
+                  src={HeroImage}
+                  alt="YouTube Preview"
+                  className="w-full h-auto object-cover"
+                />
+
+                <a
+                  href="https://www.youtube.com/@Neyam64"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <div className="w-20 h-20 bg-white/90 rounded-full shadow-2xl hover:scale-110 transition flex items-center justify-center">
+                    <span className="text-red-600 text-4xl">▶</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div className="text-white">
+              <p className="text-sm tracking-widest font-semibold text-yellow-400 mb-4">
+                — GET TO KNOW US —
+              </p>
+
+              <h2 className="text-4xl md:text-5xl font-extrabold leading-snug">
+                Get involved <span className="text-yellow-400">Contribution</span>
+                <br />
+                Make yourself Proud!
+              </h2>
+
+              <div className="w-16 h-1 bg-white mt-4 mb-6"></div>
+
+              <p className="text-lg text-gray-200 leading-relaxed max-w-lg">
+                We are a people-driven movement based on integrity, inclusion,
+                and action.
+              </p>
+
+              <Link
+                to="/license"
+                className="mt-8 inline-block bg-[#D62828] px-8 py-3 text-white rounded-md font-semibold hover:bg-[#b71f1f] shadow-xl transition"
               >
-                ✕
-              </button>
+                Join Now
+              </Link>
             </div>
           </div>
-        )}
+        </section>
+
+        {/* ------------------------------------------------ */}
+        {/* ⭐ MISSION & VISION */}
+        {/* ------------------------------------------------ */}
+
+        <section className="w-full mt-24">
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            <div className="bg-[#002855] text-white px-10 md:px-16 py-16">
+              <p className="text-sm tracking-widest font-semibold text-yellow-400 mb-4">
+                — MISSION & VISION —
+              </p>
+
+              <h2 className="text-3xl md:text-4xl font-extrabold leading-snug">
+                Our Mission Revolves Around <br />
+                <span className="text-yellow-400">Well-being of Humanity</span>
+              </h2>
+
+              <div className="w-16 h-1 bg-white mt-4 mb-10"></div>
+
+              <div className="flex items-start gap-4 mb-10">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/4225/4225745.png"
+                  className="w-12"
+                />
+                <div>
+                  <h3 className="text-xl font-bold mb-1">Fostering Solidarity</h3>
+                  <p className="text-gray-200">
+                    Promoting social harmony and equal opportunity.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/4225/4225961.png"
+                  className="w-12"
+                />
+                <div>
+                  <h3 className="text-xl font-bold mb-1">Power to the People</h3>
+                  <p className="text-gray-200">
+                    Transparency, accountability & inclusive governance.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative bg-[#D62828] flex items-center justify-center py-10">
+              <div className="border-[10px] border-white shadow-2xl rounded-md overflow-hidden w-[85%] md:w-[75%]">
+                <img src={HeroImage} className="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
-      {/* 📩 Sticky Complaint Box Button (Bottom-Right) */}
+      {/* STICKY COMPLAINT BOX */}
       <Link
         to="/complaint"
-        className="fixed bottom-6 right-6 bg-gradient-to-r from-[#0033A0] via-[#D62828] to-[#000000] text-white font-semibold px-5 py-3 rounded-full shadow-xl hover:scale-105 hover:shadow-2xl transition-transform duration-300 flex items-center gap-2 z-50 cursor-pointer"
+        className="fixed bottom-6 right-6 bg-gradient-to-r from-[#0033A0] via-[#D62828] to-[#000000] text-white px-5 py-3 rounded-full shadow-xl hover:scale-105 transition flex items-center gap-2"
       >
         🗳️ Complaint Box
       </Link>
-
-      {/* ✨ Custom Animations */}
-      <style>
-        {`
-          @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-          }
-          @keyframes scaleIn {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-          }
-          .animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
-          .animate-scaleIn { animation: scaleIn 0.4s ease-out forwards; }
-        `}
-      </style>
     </main>
   );
 };

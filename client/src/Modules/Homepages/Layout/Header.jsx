@@ -9,113 +9,116 @@ const Header = () => {
 
   const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
 
+  // ⭐ Blog added here
   const menuItems = ["Home", "Gallery", "Blog", "Contact"];
 
-  // ✅ Scroll-to-top helper
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // ✅ Logo click → navigate if needed, then scroll
-  const handleLogoClick = (e) => {
-    e.preventDefault();
-    if (location.pathname === "/") {
-      scrollToTop();
-    } else {
-      navigate("/");
-      setTimeout(scrollToTop, 300);
-    }
-  };
-
-  // ✅ Home button click → same behavior
   const handleHomeClick = (e) => {
     e.preventDefault();
-    if (location.pathname === "/") {
-      scrollToTop();
-    } else {
+    if (location.pathname === "/") scrollToTop();
+    else {
       navigate("/");
       setTimeout(scrollToTop, 300);
     }
   };
 
   return (
-    <nav className="sticky top-0 z-50 h-[70px] w-full px-6 md:px-16 lg:px-24 xl:px-32 flex items-center justify-between bg-white text-gray-700 shadow-[0px_4px_25px_0px_#0000000D]">
-      
-      {/* ✅ Logo + Text */}
-      <button
-        onClick={handleLogoClick}
-        className="flex items-center gap-3 focus:outline-none cursor-pointer"
-      >
-        <img
-          src={Logo}
-          alt="PUTSF Logo"
-          className="w-8 h-8 md:w-10 md:h-10 object-contain cursor-pointer"
-        />
-        <span className="text-[#0033A0] font-bold text-sm md:text-lg lg:text-xl text-left cursor-pointer">
-          Puducherry Union Territory Student's Federation
-        </span>
-      </button>
+    <nav className="sticky top-0 z-50 w-full bg-white shadow-[0_4px_25px_rgba(0,0,0,0.05)]">
+      <div className="w-full px-6 md:px-16 lg:px-24 xl:px-32 h-[75px] flex items-center justify-between">
 
-      {/* Desktop Menu */}
-      <div className="hidden md:flex items-center gap-6 font-medium">
-        {menuItems.map((item) => {
-          const isHome = item === "Home";
-          return (
-            <Link
-              key={item}
-              to={isHome ? "/" : `/${item.toLowerCase()}`}
-              onClick={(e) => {
-                if (isHome) handleHomeClick(e);
-              }}
-              className="px-3 py-1 rounded-lg transition-all duration-300 hover:bg-[#0033A0] hover:text-white cursor-pointer"
-            >
-              {item}
-            </Link>
-          );
-        })}
+        {/* LEFT — LOGO + TEXT */}
+        <button
+          onClick={handleHomeClick}
+          className="flex items-center gap-4 cursor-pointer"
+        >
+          <img
+            src={Logo}
+            alt="Logo"
+            className="w-12 h-12 md:w-14 md:h-14 object-contain"
+          />
 
-        {/* Join Us Button */}
+          <div className="leading-tight">
+            <div className="text-2xl md:text-3xl font-extrabold text-[#002B75]">
+              நாமது மக்கள் கழகம்
+            </div>
+            <div className="text-sm text-gray-600">
+              Namathu Makkal Kazhagam
+            </div>
+          </div>
+        </button>
+
+        {/* CENTER MENU (Desktop) */}
+        <div className="hidden md:flex flex-1 justify-center gap-10 text-lg font-medium">
+          {menuItems.map((item) => {
+            const isHome = item === "Home";
+            return (
+              <Link
+                key={item}
+                to={
+                  isHome
+                    ? "/"
+                    : `/${item.toLowerCase().replace(/\s+/g, "")}`
+                }
+                onClick={(e) => {
+                  if (isHome) handleHomeClick(e);
+                }}
+                className="relative group"
+              >
+                <span className="cursor-pointer text-gray-800 group-hover:text-[#002B75] transition">
+                  {item}
+                </span>
+
+                {/* Hover underline */}
+                <span className="absolute left-0 -bottom-1 w-0 group-hover:w-full h-[2px] bg-[#002B75] transition-all duration-300"></span>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* RIGHT — Join Us Button */}
         <button
           onClick={() => navigate("/license")}
-          className="ml-4 bg-gradient-to-r from-[#0033A0] via-[#D62828] to-[#000000] text-white px-6 py-2 rounded-full font-semibold shadow-lg hover:opacity-90 hover:scale-105 transition-all duration-300 cursor-pointer"
+          className="hidden md:block px-6 py-2 rounded-full text-white font-semibold 
+          bg-gradient-to-r from-[#D62828] via-[#0033A0] to-[#F2E205] 
+          shadow-lg hover:scale-105 transition duration-300"
         >
-          Join Us
+          Join Us Now
+        </button>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          aria-label="menu-btn"
+          onClick={toggleMobileMenu}
+          className="md:hidden p-2"
+        >
+          <svg width="30" height="30" viewBox="0 0 30 30">
+            <path d="M3 7h24M3 15h24M3 23h24" stroke="#000" strokeWidth="2" />
+          </svg>
         </button>
       </div>
 
-      {/* Mobile Menu Button */}
-      <button
-        aria-label="menu-btn"
-        type="button"
-        onClick={toggleMobileMenu}
-        className="md:hidden p-2 rounded active:scale-90 transition cursor-pointer"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="30"
-          height="30"
-          viewBox="0 0 30 30"
-          fill="none"
-        >
-          <path d="M 3 7 H 27 M 3 15 H 27 M 3 23 H 27" stroke="#000" strokeWidth="2" />
-        </svg>
-      </button>
-
-      {/* Mobile Menu */}
+      {/* MOBILE MENU */}
       {mobileMenuOpen && (
-        <div className="absolute top-[70px] left-0 w-full bg-white p-6 shadow-md md:hidden">
-          <ul className="flex flex-col space-y-4 text-base font-medium">
+        <div className="md:hidden bg-white px-6 py-4 shadow-md">
+          <ul className="flex flex-col space-y-4 text-lg">
             {menuItems.map((item) => {
               const isHome = item === "Home";
               return (
                 <li key={item}>
                   <Link
-                    to={isHome ? "/" : `/${item.toLowerCase()}`}
+                    to={
+                      isHome
+                        ? "/"
+                        : `/${item.toLowerCase().replace(/\s+/g, "")}`
+                    }
                     onClick={(e) => {
                       setMobileMenuOpen(false);
                       if (isHome) handleHomeClick(e);
                     }}
-                    className="block px-3 py-2 rounded-lg transition-all duration-300 hover:bg-[#0033A0] hover:text-white text-center cursor-pointer"
+                    className="block py-2 border-b border-gray-200"
                   >
                     {item}
                   </Link>
@@ -123,18 +126,17 @@ const Header = () => {
               );
             })}
 
-            {/* Join Us Button (Mobile) */}
-            <li className="text-center mt-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate("/license");
-                }}
-                className="w-full py-2 rounded-full font-semibold text-white bg-gradient-to-r from-[#0033A0] via-[#D62828] to-[#000000] shadow-lg hover:opacity-90 hover:scale-105 transition-all duration-300 cursor-pointer"
-              >
-                Join Us
-              </button>
-            </li>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                navigate("/license");
+              }}
+              className="w-full mt-2 py-2 rounded-full text-white font-bold 
+              bg-gradient-to-r from-[#D62828] via-[#0033A0] to-[#F2E205] 
+              shadow-md"
+            >
+              Join Us Now
+            </button>
           </ul>
         </div>
       )}
